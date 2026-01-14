@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Milk Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <h1 class="logo">Milk Manager</h1>
+</header>
+
+<main class="container">
+
+  <!-- Dashboard -->
+  <section class="card">
+    <h2>Dashboard</h2>
+    <div class="stats">
+      <div class="stat-box">
+        <p>Total Customers</p>
+        <h3 id="totalCustomers">0</h3>
+      </div>
+      <div class="stat-box">
+        <p>Selected Day Milk</p>
+        <h3 id="todayMilk">0 L</h3>
+      </div>
+      <div class="stat-box">
+        <p>Selected Day Amount</p>
+        <h3 id="todayAmount">Rs. 0</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add Customer -->
+  <section class="card">
+    <h2>Add Customer</h2>
+    <form class="form" id="customerForm">
+      <input type="text" id="custName" placeholder="Name" required />
+      <input type="text" id="custYear" placeholder="Year" required />
+      <input type="tel" id="custPhone" placeholder="Phone" required />
+      <button class="btn primary">Add Customer</button>
+    </form>
+  </section>
+
+  <!-- Customers List -->
+  <section class="card">
+    <h2>Customers List</h2>
+    <table class="entries-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Year</th>
+          <th>Phone</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="customersBody"></tbody>
+    </table>
+  </section>
+
+  <!-- Milk Entry -->
+  <section class="card">
+    <h2>Milk Entry</h2>
+    <form class="form grid-2" id="entryForm">
+      <input type="text" id="entryName" placeholder="Customer Name" required />
+      <input type="date" id="entryDate" />
+      <input type="number" id="entryQty" placeholder="Quantity (ml)" required />
+      <select id="entryStatus">
+        <option>Delivered</option>
+        <option>Undelivered</option>
+      </select>
+      <button class="btn primary full-width">Save Entry</button>
+    </form>
+  </section>
+
+  <!-- Entries -->
+  <section class="card">
+    <div class="flex">
+      <h2>Entries</h2>
+      <input type="date" id="filterDate" />
+    </div>
+
+    <table class="entries-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Qty (ml)</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="entriesBody"></tbody>
+    </table>
+
+    <button class="btn secondary" id="exportDayPdf">Export Selected Day PDF</button>
+  </section>
+
+  <!-- Bill Generator -->
+  <section class="card">
+    <h2>Generate Bill</h2>
+    <form class="form grid-2" id="billForm">
+      <input type="text" id="billName" placeholder="Customer Name" required />
+      <input type="date" id="fromDate" required />
+      <input type="date" id="toDate" required />
+      <button class="btn secondary full-width">Calculate Bill</button>
+    </form>
+
+    <div class="bill-preview" id="billResult"></div>
+    <button class="btn primary" id="billPdfBtn" style="display:none">
+      Download Bill PDF
+    </button>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
